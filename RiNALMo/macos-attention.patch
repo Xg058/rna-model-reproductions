@@ -1,0 +1,46 @@
+diff --git a/rinalmo/model/attention.py b/rinalmo/model/attention.py
+index 138397b..500fcff 100644
+--- a/rinalmo/model/attention.py
++++ b/rinalmo/model/attention.py
+@@ -5,13 +5,6 @@ import math
+ 
+ from rinalmo.model.rope import RotaryPositionEmbedding
+ 
+-from flash_attn import flash_attn_varlen_qkvpacked_func, flash_attn_qkvpacked_func
+-from flash_attn.layers.rotary import RotaryEmbedding
+-
+-from flash_attn.bert_padding import unpad_input, pad_input
+-
+-from einops import rearrange
+-
+ def dot_product_attention(q, k, v, attn_mask=None, key_pad_mask=None, dropout=None):
+     c = q.shape[-1]
+     attn = torch.matmul(q, k.transpose(-1, -2)) / math.sqrt(c)
+@@ -115,6 +108,8 @@ class FlashAttention(nn.Module):
+             out: (total, H, D) if cu_seqlens is not None and max_seqlen is not None,
+                  else (B, S, H, D).
+         """
++        from flash_attn import flash_attn_varlen_qkvpacked_func, flash_attn_qkvpacked_func
++
+         assert qkv.dtype in [torch.float16, torch.bfloat16]
+         assert qkv.is_cuda
+ 
+@@ -161,6 +156,8 @@ class FlashMultiHeadSelfAttention(nn.Module):
+         self.rotary_emb_dim = self.head_dim
+         self.use_rot_emb = use_rot_emb
+         if self.use_rot_emb:
++            from flash_attn.layers.rotary import RotaryEmbedding
++
+             self.rotary_emb = RotaryEmbedding(
+                 dim=self.rotary_emb_dim,
+                 base=10000.0,
+@@ -186,6 +183,9 @@ class FlashMultiHeadSelfAttention(nn.Module):
+             return_attn_probs: whether to return attention masks (False by default)
+         """
+ 
++        from einops import rearrange
++        from flash_attn.bert_padding import unpad_input, pad_input
++
+         qkv = self.Wqkv(x)
+         qkv = rearrange(qkv, 'b s (three h d) -> b s three h d', three=3, h=self.num_heads)
+ 

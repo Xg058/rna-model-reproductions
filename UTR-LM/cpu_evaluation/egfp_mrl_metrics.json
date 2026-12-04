@@ -1,0 +1,15 @@
+{
+  "dataset": "4.1_test_data_GSM3130435_egfp_unmod_1.csv",
+  "split": "4.1 rank",
+  "checkpoint": "MJ3_seed1337_ESM2SISS_FS4.1.ep93.1e-2.dr5_unmod_1_utr_10folds_rl_LabelScalerFalse_LabelLog2False_AvgEmbFalse_BosEmbTrue_CNNlayer0_epoch300_nodes40_dropout30.5_finetuneTrue_huberlossTrue_lr0.01_fold0_epoch299.pt",
+  "fold": 0,
+  "epoch": 299,
+  "device": "cpu",
+  "samples": 20000,
+  "pearson_r": 0.9748075460012857,
+  "pearson_r_squared": 0.9502497517410488,
+  "spearman_r": 0.9614250444575893,
+  "regression_r2": 0.9480302970358494,
+  "rmse": 0.420323141152868,
+  "mae": 0.2969025452017784
+}

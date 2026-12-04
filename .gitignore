@@ -1,0 +1,8 @@
+.venv/
+__pycache__/
+.DS_Store
+UTR-LM-upstream/
+RiNALMo-upstream/
+Data/
+ss_data/
+weights/
